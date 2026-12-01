@@ -18,6 +18,8 @@
   var CANLI8 = [0, 2, 4, 5, 6, 7, 1, 3]; /* doygun renkler: gri/koyu lacivert zemin icin ayrilir */
   var ib = Math.floor(TOHUM * 8);
   var PAL = [hex(PAL12[CANLI8[ib % 8]]), hex(PAL12[CANLI8[(ib + 2) % 8]]), hex(PAL12[CANLI8[(ib + 4) % 8]]), hex(PAL12[CANLI8[(ib + 6) % 8]])];
+  var PALET = (document.body.getAttribute('data-palet') || '').split(','); /* marka renk kurali olan siteler: 4 sade #rrggbb */
+  if (PALET.length === 4 && PALET.every(function (h) { return /^#[0-9a-fA-F]{6}$/.test(h); })) { PAL = PALET.map(hex); }
 
   /* ---------- WebGL2 ---------- */
   var gl = null;
@@ -238,7 +240,7 @@
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function ciz(zaman) {
-    gl.uniform1f(U.uT, zaman); gl.uniform1f(U.uXR, 0); gl.uniform1f(U.uBlend, 0);
+    gl.uniform1f(U.uT, zaman); gl.uniform1f(U.uXR, 0); gl.uniform1f(U.uBlend, 0); DURUM.zaman = zaman;
     var mod = MODLAR[modNo], W = cv.width, H = cv.height;
     var kes = mod === 'kesit' ? 1.25 * Math.sin(zaman * 0.45) : 10;
     gl.uniform1f(U.uCut, kes); gl.uniform1f(U.uHolo, mod === 'hologram' ? 1 : 0); DURUM.kesit = Math.round(kes * 1000) / 1000;
