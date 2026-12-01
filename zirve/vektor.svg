@@ -1,28 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="t d">
-  <title id="t">afair.live — Kuantum Spektral Vektor Amblemi</title>
-  <desc id="d">afair.live Grape Soda ve 12-bant genis spektrum vektor muhru.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="afair.live vektor amblem">
   <defs>
-    <linearGradient id="gs" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F4E8FF"/>
-      <stop offset="26%" stop-color="#C085FD"/>
-      <stop offset="54%" stop-color="#9334EA"/>
-      <stop offset="78%" stop-color="#6B22A8"/>
-      <stop offset="100%" stop-color="#2E1165"/>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#6B22A8" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#2E1165"/>
+      <stop offset="100%" stop-color="#1A093B"/>
+    </radialGradient>
+    <linearGradient id="silkArch" x1="15%" y1="85%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="#6B22A8"/>
+      <stop offset="45%" stop-color="#9334EA"/>
+      <stop offset="80%" stop-color="#C085FD"/>
+      <stop offset="100%" stop-color="#F4E8FF"/>
     </linearGradient>
-    <linearGradient id="ed" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#00F5D4"/>
-      <stop offset="25%" stop-color="#00BBFA"/>
-      <stop offset="50%" stop-color="#4460EF"/>
-      <stop offset="75%" stop-color="#9B5DE6"/>
-      <stop offset="100%" stop-color="#F15BB5"/>
+    <linearGradient id="ribbonFlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4E8FF"/>
+      <stop offset="50%" stop-color="#C085FD"/>
+      <stop offset="100%" stop-color="#9334EA"/>
+    </linearGradient>
+    <linearGradient id="ringTone" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9334EA" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#C085FD" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F4E8FF" stop-opacity="0.35"/>
     </linearGradient>
   </defs>
-  <rect x="18" y="18" width="604" height="604" rx="76" fill="#0B0618" stroke="#9334EA" stroke-width="4"/>
-  <circle cx="320" cy="290" r="198" fill="none" stroke="url(#ed)" stroke-width="12" stroke-dasharray="72 14"/>
-  <polygon points="320,118 476,248 418,434 222,434 164,248" fill="url(#gs)" stroke="#F4E8FF" stroke-width="3"/>
-  <circle cx="320" cy="290" r="42" fill="#2E1165" stroke="#00F5D4" stroke-width="4"/>
-  <circle cx="320" cy="290" r="12" fill="#F4E8FF"/>
-  <rect x="150" y="482" width="340" height="6" rx="3" fill="url(#ed)"/>
-  <text x="320" y="530" text-anchor="middle" fill="#F4E8FF" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="2">AFAIR.LIVE</text>
-  <text x="320" y="558" text-anchor="middle" fill="#C085FD" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="4">12-BANT KUANTUM ISIK ALANI</text>
+
+  <!-- Outer medallion canvas -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)"/>
+
+  <!-- Subtle architectural frame -->
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#6B22A8" stroke-width="2" opacity="0.7"/>
+  <rect x="38" y="38" width="436" height="436" rx="80" fill="none" stroke="#C085FD" stroke-width="1" stroke-dasharray="6 10" opacity="0.45"/>
+
+  <!-- Iki-mezura orbital measurement rings -->
+  <circle cx="256" cy="264" r="172" fill="none" stroke="url(#ringTone)" stroke-width="2.5"/>
+  <circle cx="256" cy="264" r="144" fill="none" stroke="#9334EA" stroke-width="1.5" stroke-dasharray="2 8" opacity="0.75"/>
+  <ellipse cx="256" cy="292" rx="188" ry="62" fill="none" stroke="#C085FD" stroke-width="2" opacity="0.55" transform="rotate(-14 256 292)"/>
+  <ellipse cx="256" cy="292" rx="188" ry="62" fill="none" stroke="#F4E8FF" stroke-width="1.2" stroke-dasharray="10 14" opacity="0.45" transform="rotate(14 256 292)"/>
+
+  <!-- Runway pedestal & couture arch (A-silhouette) -->
+  <path d="M 136 376 L 256 126 L 376 376 L 330 376 L 256 218 L 182 376 Z" fill="url(#silkArch)" opacity="0.95"/>
+  <path d="M 164 376 L 256 178 L 348 376" fill="none" stroke="#F4E8FF" stroke-width="2.5" stroke-linejoin="round" opacity="0.8"/>
+
+  <!-- Flowing sculpted fabric drape crossing the arch -->
+  <path d="M 118 296 C 176 246, 224 334, 278 274 C 318 230, 356 254, 396 226 C 366 286, 316 282, 272 316 C 218 358, 170 296, 118 296 Z" fill="url(#ribbonFlow)" opacity="0.92"/>
+  <path d="M 132 292 C 186 252, 226 322, 278 270 C 318 232, 352 250, 386 232" fill="none" stroke="#F4E8FF" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Live broadcast beacon & precision crown -->
+  <circle cx="256" cy="106" r="22" fill="none" stroke="#C085FD" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="256" cy="106" r="12" fill="none" stroke="#F4E8FF" stroke-width="1.6" opacity="0.85"/>
+  <circle cx="256" cy="106" r="5.5" fill="#F4E8FF"/>
+
+  <!-- Runway horizon line & anchor nodes -->
+  <line x1="112" y1="392" x2="400" y2="392" stroke="#C085FD" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="136" cy="376" r="4.5" fill="#F4E8FF"/>
+  <circle cx="376" cy="376" r="4.5" fill="#F4E8FF"/>
+  <circle cx="256" cy="392" r="5" fill="#9334EA" stroke="#F4E8FF" stroke-width="2"/>
 </svg>
