@@ -1,0 +1,46 @@
+/* Gemini Canlı Ara Sayfa ve 76-Site Çapraz Ağ Köprüsü — Katı CSP Uyumlu */
+.ag-ust-serit {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 20px; background: #0b1624; color: #e6fff7; border-bottom: 2px solid #2f5fa3;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ag-ust-serit a {
+  color: #7fffd4; text-decoration: none; font-weight: 700; padding: 6px 12px;
+  border-radius: 999px; border: 1px solid rgba(127, 255, 212, 0.35); background: rgba(16, 35, 52, 0.85);
+  font-size: 14px;
+}
+.ag-ust-serit a:hover { background: #ffb673; color: #0b1624; border-color: #ffb673; }
+.ag-bolum-kutu {
+  max-width: 1280px; margin: 36px auto; padding: 28px 24px; border-radius: 24px;
+  background: rgba(11, 22, 36, 0.92); color: #e8f9f5; border: 2px solid #2f5fa3;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ag-bolum-kutu h2 { font-size: clamp(22px, 2.6vw, 34px); margin: 0 0 10px; color: #ffb673; line-height: 1.2; }
+.ag-bolum-kutu h3 { font-size: 18px; margin: 20px 0 10px; color: #7fffd4; }
+.ag-bolum-kutu p.ag-aciklama { margin: 0 0 16px; color: #b9dcd4; font-size: 15px; max-width: 80ch; }
+.ag-arama-satir { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; align-items: center; }
+.ag-arama-satir input[type="search"] {
+  flex: 1 1 260px; padding: 11px 15px; border-radius: 12px; border: 1px solid #7fffd4;
+  background: #102334; color: #ffffff; font: 15px/1.3 system-ui, sans-serif;
+}
+.ag-sayac { font-size: 13.5px; color: #ffb673; font-weight: 700; }
+.ag-izgara {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px;
+}
+.ag-kart {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  padding: 13px 15px; border-radius: 14px; border: 1px solid rgba(127, 255, 212, 0.28);
+  background: rgba(20, 43, 66, 0.72); color: #f2fffb; text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.ag-kart:hover { transform: translateY(-2px); border-color: #ffb673; background: rgba(32, 65, 98, 0.9); }
+.ag-kart strong { color: #ffb673; font-size: 15px; overflow-wrap: anywhere; }
+.ag-kart span { color: #bfe8de; font-size: 13px; overflow-wrap: anywhere; }
+.ag-etiket {
+  display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700;
+  padding: 3px 8px; border-radius: 999px; background: rgba(127, 255, 212, 0.16); color: #7fffd4;
+}
+.ag-sayfa-govde {
+  margin: 0; min-height: 100vh; background: #08121e; color: #e8f9f5;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}

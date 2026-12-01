@@ -158,6 +158,22 @@
     {
       "source": "/zirve/",
       "destination": "/zirve/index.html"
+    },
+    {
+      "source": "/anasayfa",
+      "destination": "/anasayfa/index.html"
+    },
+    {
+      "source": "/anasayfa/",
+      "destination": "/anasayfa/index.html"
+    },
+    {
+      "source": "/ara-sayfalar",
+      "destination": "/ara-sayfalar/index.html"
+    },
+    {
+      "source": "/ara-sayfalar/",
+      "destination": "/ara-sayfalar/index.html"
     }
   ],
   "buildCommand": "",
