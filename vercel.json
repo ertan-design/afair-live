@@ -134,6 +134,14 @@
     {
       "source": "/prizma-ryte-hece/",
       "destination": "/prizma-ryte-hece/index.html"
+    },
+    {
+      "source": "/zirve",
+      "destination": "/zirve/index.html"
+    },
+    {
+      "source": "/zirve/",
+      "destination": "/zirve/index.html"
     }
   ],
   "buildCommand": "",

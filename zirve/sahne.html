@@ -3,58 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2E1165">
-  <meta name="description" content="AR Ötesi 4B Hacimsel Işık Alanı Sahnesi — Önce navigator.gpu (WebGPU WGSL), yoksa webgl2 (WebGL2 GLSL 3.00) ile Kooima anamorfik portal, 4-yönlü piramit hologram, çift göz stereo ve 16-bakışlı lentiküler matris (#F4E8FF #C085FD #9334EA #6B22A8 #2E1165).">
-  <title>AR Ötesi 4B Işık Alanı &amp; Hologram Sahnesi</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%239334EA'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./holo_sahne.css">
-  <script defer src="./holo_sahne.js"></script>
+  <meta name="description" content="afair.live — 4B Kuantum Hiper-Yüzey SDF Raymarching ve 12-Bant Kromatik Kırılma Sahnesi.">
+  <title>afair.live · 4B Kuantum Raymarching Sahnesi</title>
+  <link rel="stylesheet" href="./kuantum.css">
+  <script defer src="./kuantum_sahne.js"></script>
 </head>
 <body>
-  <canvas id="holoStage" data-gpu="navigator.gpu|webgl2" aria-label="4B hacimsel ışın yürütme ve ışık alanı hologram sahnesi"></canvas>
-  <video id="camTrackVid" playsinline muted></video>
-  <canvas id="camTrackCnv" width="64" height="48"></canvas>
-
-  <div class="hud-kabuk">
-    <header class="hud-ust">
-      <a class="marka-kapsul" href="../">
-        <span class="spektrum-nokta" aria-hidden="true"></span>
-        <span id="ustMarkaMetin">emre.ertanaraz.com</span>
+  <div class="kabuk">
+    <header class="ust-bar">
+      <a class="marka" href="./index.html">
+        <img src="./vektor.svg" alt="afair.live amblem">
+        <span>afair.live</span>
       </a>
-      <div class="rozet-kusak">
-        <span class="rozet" id="rozetGpu">GPU: navigator.gpu / webgl2</span>
-        <span class="rozet" id="rozetXr">Işık Alanı: Algılanıyor…</span>
-        <span class="rozet">Grape Soda #9334EA + 12-Bant</span>
-      </div>
+      <nav class="gezinti" aria-label="Zirve basamakları">
+        <a href="./index.html">Zirve Galeri</a>
+        <a class="aktif" href="./sahne.html">4B Raymarching</a>
+        <a href="./ar.html">Holodeck Ötesi-AR</a>
+        <a href="./oyun.html">Kuantum Izgara</a>
+      </nav>
     </header>
 
-    <section class="orta-bolge" id="ar-yok">
-      <div class="etiket-ust">KUANTUM BAŞLANGIÇ SEVİYESİ · AR ÖTESİ 5 GÖRÜNTÜLEME TEKNİĞİ</div>
-      <h1 id="alanBaslik">EMRE · KUANTUM BELGE &amp; IŞIK ALANI</h1>
-      <p id="alanOzet">
-        4B Clifford Hiper-Torus ve Calabi-Yau kırınım kristali; Kooima gözlüksüz anamorfik pencere, 4-yönlü cam piramit hologram, çift göz retinal stereo ve 16-bakışlı lentiküler ışık alanı modlarıyla gerçek zamanlı çalışır.
-      </p>
-      <div class="gecis-linkler">
-        <a class="bag-dugme" href="./vektor.svg">Vektör Amblem (.svg)</a>
-        <a class="bag-dugme" href="../llms.txt">Makine Özeti (llms.txt)</a>
-        <a class="bag-dugme" href="../">Ana Vitrine Dön</a>
+    <div class="spektrum-12" aria-hidden="true"></div>
+
+    <section class="sahne-kart" aria-label="4B Hiper-Kristal Işık Alanı">
+      <canvas id="ray-canvas" class="tam-sahne" width="960" height="540"></canvas>
+      <div class="hud-katman">
+        <div class="hud-etiket">
+          <strong id="gpu-durum">Motor: navigator.gpu WebGPU + webgl2 SDF Raymarcher</strong>
+          <span>Sürükle: 360° Yörünge · Tekerlek: Yakınlaş · 12-Bant Prizmatik Kırılma</span>
+        </div>
+        <div class="hud-etiket">
+          <strong id="fps-durum">60 FPS · Canlı Işık Alanı</strong>
+          <span>Kromatik İndis &amp; Aynalı Dalga Zemini</span>
+        </div>
       </div>
     </section>
 
-    <footer class="hud-alt">
-      <div class="mod-cubuk" role="toolbar" aria-label="AR ötesi görüntüleme modları">
-        <button type="button" class="mod-btn secili" data-mod="0">1 · Gözlüksüz Kooima Portal</button>
-        <button type="button" class="mod-btn" data-mod="1">2 · 4-Yönlü Piramit Hologram</button>
-        <button type="button" class="mod-btn" data-mod="2">3 · Çift Göz Stereo 3B</button>
-        <button type="button" class="mod-btn" data-mod="3">4 · 16-Bakışlı Işık Alanı Quilt</button>
-        <button type="button" class="mod-btn" id="btnWebXr">5 · WebXR Uzamsal AR</button>
-        <button type="button" class="mod-btn" id="btnKamera">👁️ Kamera Baş Takibi</button>
-        <button type="button" class="mod-btn" id="btnSes">🔊 3B HRTF Kuantum Ses</button>
-        <label class="ayar-etiket">4B Boyut (W) <input type="range" id="rngW4" min="0" max="100" value="42"></label>
-        <label class="ayar-etiket">12-Bant Kırınım <input type="range" id="rngDisp" min="0" max="100" value="72"></label>
+    <section class="kontrol-panel" aria-label="Gerçek zamanlı fizik ve optik kontrolleri">
+      <div class="ayar-kutu">
+        <label for="w-slider">4B Hiper-Kesit Açısı (W-Boyutu)</label>
+        <input id="w-slider" type="range" min="0" max="6.28" step="0.02" value="0.85">
       </div>
-      <div class="bant-cubuk" id="bantCubuk" aria-label="12-bant spektral frekans seçici"></div>
-    </footer>
+      <div class="ayar-kutu">
+        <label for="disp-slider">12-Bant Prizma Kırılması (Dispersiyon)</label>
+        <input id="disp-slider" type="range" min="0.2" max="3.8" step="0.05" value="1.85">
+      </div>
+      <div class="ayar-kutu">
+        <label for="morph-slider">Akışkan Kaynaşma (smin Boole)</label>
+        <input id="morph-slider" type="range" min="0.08" max="0.95" step="0.02" value="0.42">
+      </div>
+      <div class="dugme-grup">
+        <button type="button" class="kuantum-btn aktif" data-geom="0">Hiper-Torus</button>
+        <button type="button" class="kuantum-btn ikincil" data-geom="1">Harmonik Rezonatör</button>
+        <button type="button" class="kuantum-btn ikincil" data-geom="2">Metamateryal Kafes</button>
+        <button type="button" class="kuantum-btn ikincil" id="pause-btn">Zamanı Dondur</button>
+      </div>
+    </section>
   </div>
 </body>
 </html>
