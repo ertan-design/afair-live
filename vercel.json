@@ -177,5 +177,18 @@
     }
   ],
   "buildCommand": "",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "eski"
+        }
+      ],
+      "destination": "/kulis/",
+      "permanent": false
+    }
+  ]
 }
